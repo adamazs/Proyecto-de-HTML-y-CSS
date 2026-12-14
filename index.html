@@ -1,0 +1,4288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VÉRTEX Luxury Motors — vehículos premium y deportivos de alta gama.">
+  <meta name="theme-color" content="#080909">
+  <title>VÉRTEX Luxury Motors</title>
+
+  <style>
+    :root {
+      --bg: #080909;
+      --bg-soft: #0e1010;
+      --panel: #121414;
+      --panel-2: #181b1b;
+      --gold: #c9a45c;
+      --gold-light: #e2c785;
+      --white: #f5f3ed;
+      --text: #d8d6ce;
+      --muted: #858782;
+      --border: rgba(201,164,92,.22);
+      --danger: #d96c6c;
+      --success: #6fc58a;
+      --shadow: 0 25px 70px rgba(0,0,0,.45);
+      --radius: 4px;
+      --transition: .25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: 78px;
+      background: rgba(8,9,9,.88);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      transition: var(--transition);
+    }
+
+    .header.scrolled {
+      background: rgba(8,9,9,.97);
+      box-shadow: 0 10px 40px rgba(0,0,0,.25);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      height: 100%;
+      margin: auto;
+      padding: 0 35px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+    }
+
+    .logo {
+      border: 0;
+      background: none;
+      color: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      cursor: pointer;
+      min-width: 140px;
+    }
+
+    .logo-main {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 27px;
+      letter-spacing: 7px;
+      line-height: 1;
+    }
+
+    .logo-sub {
+      color: var(--gold);
+      font-size: 7px;
+      letter-spacing: 4px;
+      margin-top: 7px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+
+    .nav button {
+      position: relative;
+      background: none;
+      border: 0;
+      color: #c6c6c0;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 0;
+    }
+
+    .nav button::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width var(--transition);
+    }
+
+    .nav button:hover {
+      color: var(--gold-light);
+    }
+
+    .nav button:hover::after {
+      width: 100%;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.025);
+      color: var(--white);
+      transition: var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .icon-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+    }
+
+    .badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 50px;
+      display: none;
+      place-items: center;
+      background: var(--gold);
+      color: #111;
+      font-size: 9px;
+      font-weight: bold;
+    }
+
+    .menu-toggle {
+      display: none;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.56) 48%, rgba(0,0,0,.2) 100%),
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90")
+        center/cover no-repeat;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 180px;
+      background: linear-gradient(transparent, var(--bg));
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: min(1400px, 100%);
+      margin: auto;
+      padding: 150px 35px 100px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 45px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero h1 {
+      max-width: 800px;
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(52px, 7vw, 105px);
+      line-height: .95;
+      letter-spacing: -3px;
+      margin-bottom: 30px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero-description {
+      max-width: 560px;
+      color: #b9b9b2;
+      font-size: 15px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 48px;
+      border: 1px solid var(--gold);
+      padding: 0 25px;
+      background: var(--gold);
+      color: #111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 10px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(201,164,92,.15);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background: rgba(201,164,92,.1);
+      color: var(--gold-light);
+    }
+
+    .btn-dark {
+      background: var(--panel-2);
+      border-color: rgba(255,255,255,.12);
+      color: var(--white);
+    }
+
+    .btn-dark:hover {
+      background: #202323;
+      border-color: var(--gold);
+    }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border-color: rgba(217,108,108,.35);
+    }
+
+    /* =========================
+       SECTIONS
+    ========================= */
+
+    .section {
+      max-width: 1400px;
+      margin: auto;
+      padding: 110px 35px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 30px;
+      margin-bottom: 50px;
+    }
+
+    .section-title {
+      color: var(--white);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1;
+    }
+
+    .section-title span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .section-text {
+      max-width: 500px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       FEATURES
+    ========================= */
+
+    .features {
+      border-top: 1px solid rgba(255,255,255,.06);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      background: var(--bg-soft);
+    }
+
+    .features-grid {
+      max-width: 1400px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .feature {
+      padding: 55px 40px;
+      border-right: 1px solid rgba(255,255,255,.06);
+    }
+
+    .feature:last-child {
+      border-right: 0;
+    }
+
+    .feature-number {
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .feature h3 {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .feature p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    /* =========================
+       FILTERS
+    ========================= */
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-bottom: 35px;
+    }
+
+    .filter-btn {
+      border: 1px solid rgba(255,255,255,.1);
+      background: transparent;
+      color: var(--muted);
+      padding: 11px 17px;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: #111;
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+
+    /* =========================
+       CARS
+    ========================= */
+
+    .cars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .car-card {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,.07);
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .car-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--border);
+    }
+
+    .car-image {
+      position: relative;
+      height: 290px;
+      overflow: hidden;
+      background: #151717;
+    }
+
+    .car-image img {
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s ease;
+    }
+
+    .car-card:hover .car-image img {
+      transform: scale(1.06);
+    }
+
+    .car-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 45%, rgba(0,0,0,.8));
+    }
+
+    .car-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      padding: 6px 10px;
+      background: rgba(8,9,9,.82);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 8px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .favorite-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(0,0,0,.5);
+      color: white;
+      display: grid;
+      place-items: center;
+      z-index: 2;
+      transition: var(--transition);
+    }
+
+    .favorite-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+    }
+
+    .favorite-btn.active {
+      color: #e26f78;
+      border-color: rgba(226,111,120,.5);
+    }
+
+    .favorite-btn.active svg {
+      fill: currentColor;
+    }
+
+    .car-content {
+      padding: 25px;
+    }
+
+    .car-brand {
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+
+    .car-name {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: 400;
+      margin-bottom: 8px;
+    }
+
+    .car-specs {
+      color: var(--muted);
+      font-size: 11px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .car-bottom {
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 10px;
+    }
+
+    .car-price-label {
+      color: var(--muted);
+      display: block;
+      font-size: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .car-price {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 22px;
+    }
+
+    .car-actions {
+      display: flex;
+      gap: 7px;
+    }
+
+    .small-btn {
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: transparent;
+      color: var(--white);
+      font-size: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .small-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .small-btn.buy {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: #111;
+    }
+
+    .small-btn.buy:hover {
+      background: var(--gold-light);
+      color: #111;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 80px 30px;
+      text-align: center;
+      border: 1px dashed rgba(255,255,255,.1);
+      color: var(--muted);
+    }
+
+    .empty-state h3 {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    /* =========================
+       BRANDS
+    ========================= */
+
+    .brands-section {
+      background: var(--bg-soft);
+      border-top: 1px solid rgba(255,255,255,.05);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+    }
+
+    .brand-btn {
+      min-height: 110px;
+      border: 1px solid rgba(255,255,255,.07);
+      background: rgba(255,255,255,.015);
+      color: #777a75;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      transition: var(--transition);
+    }
+
+    .brand-btn:hover {
+      color: var(--gold);
+      border-color: var(--border);
+      background: rgba(201,164,92,.03);
+    }
+
+    /* =========================
+       ABOUT
+    ========================= */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image {
+      min-height: 580px;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.5), transparent),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1500&q=85")
+        center/cover;
+    }
+
+    .about-copy h2 {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: clamp(38px, 4vw, 58px);
+      line-height: 1;
+      font-weight: 400;
+      margin-bottom: 25px;
+    }
+
+    .about-copy h2 em {
+      color: var(--gold);
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin: 35px 0;
+    }
+
+    .stat {
+      padding: 20px;
+      border-left: 1px solid var(--gold);
+      background: rgba(255,255,255,.02);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 30px;
+      font-weight: 400;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* =========================
+       CONTACT
+    ========================= */
+
+    .contact-section {
+      background: var(--bg-soft);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 80px;
+    }
+
+    .contact-info h2 {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: 50px;
+      line-height: 1;
+      margin-bottom: 25px;
+    }
+
+    .contact-info h2 span {
+      color: var(--gold);
+    }
+
+    .contact-info > p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .contact-item {
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .contact-item small {
+      display: block;
+      color: var(--gold);
+      font-size: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .contact-item span {
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .contact-form {
+      padding: 35px;
+      border: 1px solid rgba(255,255,255,.07);
+      background: var(--panel);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+    }
+
+    .field {
+      margin-bottom: 17px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: block;
+      color: #aaa9a2;
+      font-size: 8px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.09);
+      outline: 0;
+      background: #0b0d0d;
+      color: var(--white);
+      padding: 13px 14px;
+      transition: var(--transition);
+      border-radius: 0;
+    }
+
+    .field textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .field input.invalid,
+    .field select.invalid,
+    .field textarea.invalid {
+      border-color: var(--danger);
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,.07);
+      background: #060707;
+    }
+
+    .footer-inner {
+      max-width: 1400px;
+      margin: auto;
+      padding: 65px 35px 25px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 50px;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+
+    .footer-brand p {
+      max-width: 340px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 20px;
+    }
+
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .footer-col button {
+      display: block;
+      border: 0;
+      background: none;
+      color: var(--muted);
+      padding: 5px 0;
+      font-size: 12px;
+      transition: var(--transition);
+    }
+
+    .footer-col button:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      padding-top: 25px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: #5e615d;
+      font-size: 9px;
+      letter-spacing: .5px;
+    }
+
+    /* =========================
+       MODALS
+    ========================= */
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      background: rgba(0,0,0,.78);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal.open {
+      display: flex;
+      animation: fadeIn .2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      width: min(900px, 100%);
+      max-height: 90vh;
+      overflow: auto;
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      animation: modalIn .25s ease;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(.98);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .modal-box.small {
+      width: min(550px, 100%);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.5);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .modal-close:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .modal-padding {
+      padding: 40px;
+    }
+
+    .modal-title {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 38px;
+      font-weight: 400;
+      margin-bottom: 10px;
+    }
+
+    .modal-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 30px;
+    }
+
+    /* Search modal */
+
+    .search-box {
+      padding: 45px;
+    }
+
+    .search-input {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+      background: transparent;
+      color: white;
+      outline: none;
+      font-family: Georgia, serif;
+      font-size: 35px;
+      padding: 12px 0;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+
+    /* Detail */
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+    }
+
+    .detail-image {
+      min-height: 500px;
+      background: #111;
+    }
+
+    .detail-image img {
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .detail-content {
+      padding: 45px 35px;
+    }
+
+    .detail-brand {
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .detail-name {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 43px;
+      line-height: 1;
+      font-weight: 400;
+      margin: 12px 0 15px;
+    }
+
+    .detail-description {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .detail-spec-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 30px;
+    }
+
+    .detail-spec {
+      padding: 13px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.05);
+    }
+
+    .detail-spec small {
+      display: block;
+      color: var(--muted);
+      font-size: 7px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 3px;
+    }
+
+    .detail-spec strong {
+      color: var(--white);
+      font-size: 12px;
+      font-weight: normal;
+    }
+
+    .detail-price {
+      color: var(--gold-light);
+      font-family: Georgia, serif;
+      font-size: 32px;
+      margin-bottom: 20px;
+    }
+
+    /* Favorites */
+
+    .favorites-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .favorite-item {
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      align-items: center;
+      gap: 15px;
+      padding: 10px;
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.06);
+    }
+
+    .favorite-item img {
+      height: 70px;
+      object-fit: cover;
+    }
+
+    .favorite-item h4 {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: 400;
+    }
+
+    .favorite-item span {
+      color: var(--gold);
+      font-size: 11px;
+    }
+
+    /* =========================
+       CHECKOUT
+    ========================= */
+
+    .checkout-section {
+      display: none;
+      min-height: 100vh;
+      padding-top: 130px;
+      background: var(--bg);
+    }
+
+    .checkout-section.active {
+      display: block;
+    }
+
+    .checkout-container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 35px 100px;
+    }
+
+    .checkout-head {
+      margin-bottom: 40px;
+    }
+
+    .checkout-head h2 {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 50px;
+      font-weight: 400;
+    }
+
+    .checkout-head p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .steps {
+      display: flex;
+      align-items: center;
+      margin: 30px 0 50px;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #555854;
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .step-number {
+      width: 28px;
+      height: 28px;
+      border: 1px solid #444743;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+    }
+
+    .step.active {
+      color: var(--gold);
+    }
+
+    .step.active .step-number {
+      color: #111;
+      border-color: var(--gold);
+      background: var(--gold);
+    }
+
+    .step-line {
+      width: 60px;
+      height: 1px;
+      background: #333634;
+      margin: 0 13px;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr 370px;
+      gap: 25px;
+    }
+
+    .checkout-card {
+      padding: 30px;
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,.07);
+    }
+
+    .checkout-card h3 {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 25px;
+      font-weight: 400;
+      margin-bottom: 25px;
+    }
+
+    .payment-methods {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 25px;
+    }
+
+    .payment-method {
+      padding: 15px 8px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: transparent;
+      color: var(--muted);
+      font-size: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .payment-method:hover,
+    .payment-method.active {
+      color: var(--gold);
+      border-color: var(--gold);
+      background: rgba(201,164,92,.04);
+    }
+
+    .payment-panel {
+      display: none;
+    }
+
+    .payment-panel.active {
+      display: block;
+    }
+
+    .checkout-car {
+      display: flex;
+      gap: 15px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      margin-bottom: 22px;
+    }
+
+    .checkout-car img {
+      width: 120px;
+      height: 80px;
+      object-fit: cover;
+    }
+
+    .checkout-car h4 {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 20px;
+      font-weight: 400;
+    }
+
+    .checkout-car span {
+      color: var(--gold);
+      font-size: 10px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 9px 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .summary-row.total {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-size: 23px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      margin-top: 10px;
+      padding-top: 20px;
+    }
+
+    .summary-row.total strong {
+      color: var(--gold-light);
+      font-weight: 400;
+    }
+
+    .demo-notice {
+      margin-top: 20px;
+      padding: 13px;
+      border: 1px solid rgba(201,164,92,.2);
+      background: rgba(201,164,92,.04);
+      color: #aaa69b;
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    /* =========================
+       CONFIRMATION
+    ========================= */
+
+    .confirmation {
+      display: none;
+      min-height: 100vh;
+      padding: 160px 35px 100px;
+      text-align: center;
+    }
+
+    .confirmation.active {
+      display: block;
+    }
+
+    .confirmation-icon {
+      width: 75px;
+      height: 75px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      margin: 0 auto 30px;
+      font-size: 30px;
+      border-radius: 50%;
+    }
+
+    .confirmation h2 {
+      color: var(--white);
+      font-family: Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(40px, 5vw, 65px);
+      margin-bottom: 15px;
+    }
+
+    .confirmation h2 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .confirmation > p {
+      max-width: 600px;
+      margin: 0 auto 30px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .confirmation-box {
+      max-width: 600px;
+      margin: auto;
+      padding: 25px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: var(--panel);
+      text-align: left;
+    }
+
+    .confirmation-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      font-size: 12px;
+    }
+
+    .confirmation-row:last-child {
+      border-bottom: 0;
+    }
+
+    .confirmation-row span {
+      color: var(--muted);
+    }
+
+    .confirmation-row strong {
+      color: var(--white);
+      font-weight: normal;
+      text-align: right;
+    }
+
+    .confirmation-actions {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* =========================
+       TOAST
+    ========================= */
+
+    .toast-container {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 5000;
+      display: grid;
+      gap: 10px;
+      max-width: min(400px, calc(100vw - 40px));
+    }
+
+    .toast {
+      padding: 15px 18px;
+      background: #171a1a;
+      border: 1px solid rgba(255,255,255,.1);
+      border-left: 2px solid var(--gold);
+      box-shadow: var(--shadow);
+      color: var(--white);
+      font-size: 11px;
+      animation: toastIn .25s ease;
+    }
+
+    .toast.success {
+      border-left-color: var(--success);
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 1050px) {
+      .nav {
+        gap: 17px;
+      }
+
+      .cars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .brands-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .header {
+        height: 68px;
+      }
+
+      .header-inner {
+        padding: 0 18px;
+      }
+
+      .logo-main {
+        font-size: 22px;
+      }
+
+      .nav {
+        position: fixed;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 20px;
+        background: rgba(8,9,9,.98);
+        border-bottom: 1px solid rgba(255,255,255,.08);
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+      }
+
+      .nav.open {
+        display: flex;
+      }
+
+      .nav button {
+        text-align: left;
+        padding: 15px;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .header-actions {
+        margin-left: auto;
+      }
+
+      .hero-content {
+        padding: 130px 22px 90px;
+      }
+
+      .section {
+        padding: 80px 22px;
+      }
+
+      .section-header {
+        display: block;
+      }
+
+      .section-text {
+        margin-top: 20px;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .feature {
+        border-right: 0;
+        border-bottom: 1px solid rgba(255,255,255,.06);
+      }
+
+      .cars-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid,
+      .contact-grid,
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-image {
+        min-height: 400px;
+      }
+
+      .contact-grid {
+        gap: 45px;
+      }
+
+      .detail-image {
+        min-height: 300px;
+      }
+
+      .detail-content {
+        padding: 35px 25px;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .steps {
+        overflow-x: auto;
+        padding-bottom: 5px;
+      }
+    }
+
+    @media (max-width: 550px) {
+      .header-actions .icon-btn:nth-child(2) {
+        display: none;
+      }
+
+      .hero h1 {
+        font-size: 52px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .brands-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+      }
+
+      .modal {
+        padding: 10px;
+      }
+
+      .modal-padding,
+      .search-box {
+        padding: 28px 20px;
+      }
+
+      .payment-methods {
+        grid-template-columns: 1fr;
+      }
+
+      .favorite-item {
+        grid-template-columns: 75px 1fr;
+      }
+
+      .favorite-item .small-btn {
+        grid-column: 2;
+        justify-self: start;
+      }
+
+      .car-bottom {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .car-actions {
+        width: 100%;
+      }
+
+      .small-btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================
+       HEADER
+  ========================== -->
+
+  <header class="header" id="header">
+    <div class="header-inner">
+
+      <button class="logo" type="button" data-action="home" aria-label="Ir al inicio">
+        <span class="logo-main">VÉRTEX</span>
+        <span class="logo-sub">LUXURY MOTORS</span>
+      </button>
+
+      <nav class="nav" id="mainNav">
+        <button type="button" data-action="scroll" data-target="inicio">Inicio</button>
+        <button type="button" data-action="scroll" data-target="vehiculos">Vehículos</button>
+        <button type="button" data-action="scroll" data-target="marcas">Marcas</button>
+        <button type="button" data-action="scroll" data-target="nosotros">Nosotros</button>
+        <button type="button" data-action="scroll" data-target="contacto">Contacto</button>
+      </nav>
+
+      <div class="header-actions">
+
+        <button class="icon-btn" type="button" data-action="search" aria-label="Buscar vehículos">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn" type="button" data-action="account" aria-label="Área de cliente">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M4 21c1.5-4 4-6 8-6s6.5 2 8 6"></path>
+          </svg>
+        </button>
+
+        <button class="icon-btn" type="button" data-action="favorites" aria-label="Favoritos">
+          <svg viewBox="0 0 24 24">
+            <path d="M20.8 8.8c0 5.5-8.8 10.2-8.8 10.2S3.2 14.3 3.2 8.8A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"></path>
+          </svg>
+          <span class="badge" id="favoriteBadge">0</span>
+        </button>
+
+        <button class="icon-btn menu-toggle" type="button" data-action="menu" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+
+  <!-- =========================
+       HERO
+  ========================== -->
+
+  <main id="mainContent">
+
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+
+        <div class="eyebrow">Luxury Automotive Collection</div>
+
+        <h1>
+          El arte de<br>
+          <span>conducir.</span>
+        </h1>
+
+        <p class="hero-description">
+          Descubre una colección cuidadosamente seleccionada de vehículos
+          exclusivos, deportivos y de alta gama. Rendimiento, diseño y
+          sofisticación en un mismo lugar.
+        </p>
+
+        <div class="hero-buttons">
+          <button class="btn" type="button" data-action="scroll" data-target="vehiculos">
+            Explorar catálogo →
+          </button>
+
+          <button class="btn btn-outline" type="button" data-action="aboutVideo">
+            Conoce VÉRTEX
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         FEATURES
+    ========================== -->
+
+    <section class="features">
+      <div class="features-grid">
+
+        <article class="feature">
+          <div class="feature-number">01</div>
+          <h3>Vehículos certificados</h3>
+          <p>
+            Cada unidad pasa por un proceso de inspección y preparación
+            antes de formar parte de nuestra colección.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-number">02</div>
+          <h3>Financiación premium</h3>
+          <p>
+            Opciones de financiación adaptadas a cada operación para
+            facilitar la adquisición de tu próximo vehículo.
+          </p>
+        </article>
+
+        <article class="feature">
+          <div class="feature-number">03</div>
+          <h3>Entrega exclusiva</h3>
+          <p>
+            Coordinamos la entrega de tu vehículo con un servicio
+            personalizado y atención durante todo el proceso.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         VEHICLES
+    ========================== -->
+
+    <section class="section" id="vehiculos">
+
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Nuestra colección</div>
+          <h2 class="section-title">
+            Selección <span>privada.</span>
+          </h2>
+        </div>
+
+        <p class="section-text">
+          Explora nuestra selección de vehículos premium. Puedes filtrar,
+          buscar, guardar favoritos y comenzar una compra directamente.
+        </p>
+      </div>
+
+      <div class="filters" id="filters"></div>
+
+      <div class="cars-grid" id="carsGrid"></div>
+
+    </section>
+
+
+    <!-- =========================
+         BRANDS
+    ========================== -->
+
+    <section class="brands-section" id="marcas">
+      <div class="section">
+
+        <div class="section-header">
+          <div>
+            <div class="eyebrow">Fabricantes</div>
+            <h2 class="section-title">Grandes <span>marcas.</span></h2>
+          </div>
+
+          <p class="section-text">
+            Selecciona una marca para mostrar sus vehículos disponibles.
+          </p>
+        </div>
+
+        <div class="brands-grid" id="brandsGrid"></div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+
+    <section class="section" id="nosotros">
+
+      <div class="about-grid">
+
+        <div class="about-image"></div>
+
+        <div class="about-copy">
+          <div class="eyebrow">Nuestra filosofía</div>
+
+          <h2>
+            Más que un coche.<br>
+            Una <em>experiencia.</em>
+          </h2>
+
+          <p>
+            En VÉRTEX entendemos el automóvil como una combinación de
+            ingeniería, diseño y emoción. Nuestra misión es encontrar
+            vehículos extraordinarios para personas que buscan algo más.
+          </p>
+
+          <p>
+            Desde el primer contacto hasta la entrega, cada detalle está
+            pensado para ofrecer una experiencia a la altura del vehículo.
+          </p>
+
+          <div class="stats">
+            <div class="stat">
+              <strong>15+</strong>
+              <span>Años de experiencia</span>
+            </div>
+
+            <div class="stat">
+              <strong>500+</strong>
+              <span>Entregas realizadas</span>
+            </div>
+
+            <div class="stat">
+              <strong>98%</strong>
+              <span>Clientes satisfechos</span>
+            </div>
+          </div>
+
+          <button class="btn" type="button" data-action="scroll" data-target="contacto">
+            Hablar con un especialista
+          </button>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT
+    ========================== -->
+
+    <section class="contact-section" id="contacto">
+
+      <div class="section">
+
+        <div class="contact-grid">
+
+          <div class="contact-info">
+            <div class="eyebrow">Contacto</div>
+
+            <h2>
+              Hablemos de<br>
+              tu próximo <span>coche.</span>
+            </h2>
+
+            <p>
+              Nuestro equipo está disponible para ayudarte a encontrar el
+              vehículo que mejor se adapte a lo que buscas.
+            </p>
+
+            <div class="contact-item">
+              <small>Atención</small>
+              <span>Lunes — Viernes · 09:00 — 19:00</span>
+            </div>
+
+            <div class="contact-item">
+              <small>Servicio</small>
+              <span>Consultas, vehículos y financiación</span>
+            </div>
+
+            <div class="contact-item">
+              <small>Ubicación</small>
+              <span>Madrid · España</span>
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+
+            <div class="form-grid">
+
+              <div class="field">
+                <label for="contactName">Nombre</label>
+                <input id="contactName" name="name" type="text" required>
+              </div>
+
+              <div class="field">
+                <label for="contactEmail">Email</label>
+                <input id="contactEmail" name="email" type="email" required>
+              </div>
+
+              <div class="field">
+                <label for="contactPhone">Teléfono</label>
+                <input id="contactPhone" name="phone" type="tel">
+              </div>
+
+              <div class="field">
+                <label for="contactSubject">Motivo</label>
+                <select id="contactSubject" name="subject" required>
+                  <option value="">Seleccionar</option>
+                  <option value="vehiculo">Consulta sobre vehículo</option>
+                  <option value="compra">Proceso de compra</option>
+                  <option value="financiacion">Financiación</option>
+                  <option value="venta">Vender mi vehículo</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label for="contactMessage">Mensaje</label>
+                <textarea id="contactMessage" name="message" required></textarea>
+              </div>
+
+            </div>
+
+            <button class="btn" type="submit">
+              Enviar consulta →
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       CHECKOUT
+  ========================== -->
+
+  <section class="checkout-section" id="checkout">
+
+    <div class="checkout-container">
+
+      <div class="checkout-head">
+        <div class="eyebrow">VÉRTEX Purchase</div>
+        <h2>Finalizar compra.</h2>
+        <p>Completa los datos para registrar tu solicitud de compra.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step active">
+          <span class="step-number">1</span>
+          Vehículo
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step active">
+          <span class="step-number">2</span>
+          Pago
+        </div>
+
+        <div class="step-line"></div>
+
+        <div class="step">
+          <span class="step-number">3</span>
+          Confirmación
+        </div>
+      </div>
+
+      <div class="checkout-grid">
+
+        <div class="checkout-card">
+
+          <h3>Información de compra</h3>
+
+          <form id="checkoutForm">
+
+            <div class="form-grid">
+
+              <div class="field">
+                <label for="buyerName">Nombre completo</label>
+                <input id="buyerName" name="buyerName" type="text" required>
+              </div>
+
+              <div class="field">
+                <label for="buyerEmail">Email</label>
+                <input id="buyerEmail" name="buyerEmail" type="email" required>
+              </div>
+
+              <div class="field">
+                <label for="buyerPhone">Teléfono</label>
+                <input id="buyerPhone" name="buyerPhone" type="tel" required>
+              </div>
+
+              <div class="field">
+                <label for="buyerCity">Ciudad</label>
+                <input id="buyerCity" name="buyerCity" type="text" required>
+              </div>
+
+              <div class="field full">
+                <label for="buyerAddress">Dirección de entrega</label>
+                <input id="buyerAddress" name="buyerAddress" type="text" required>
+              </div>
+
+            </div>
+
+            <h3 style="margin-top:30px;">Método de pago</h3>
+
+            <div class="payment-methods">
+
+              <button
+                class="payment-method active"
+                type="button"
+                data-payment="card">
+                Tarjeta
+              </button>
+
+              <button
+                class="payment-method"
+                type="button"
+                data-payment="transfer">
+                Transferencia
+              </button>
+
+              <button
+                class="payment-method"
+                type="button"
+                data-payment="finance">
+                Financiación
+              </button>
+
+            </div>
+
+
+            <!-- CARD -->
+
+            <div class="payment-panel active" id="payment-card">
+
+              <div class="field">
+                <label for="cardNumber">Número de tarjeta</label>
+                <input
+                  id="cardNumber"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="19"
+                  placeholder="0000 0000 0000 0000"
+                  autocomplete="off">
+              </div>
+
+              <div class="form-grid">
+
+                <div class="field">
+                  <label for="cardExpiry">Caducidad</label>
+                  <input
+                    id="cardExpiry"
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="5"
+                    placeholder="MM/AA"
+                    autocomplete="off">
+                </div>
+
+                <div class="field">
+                  <label for="cardCvv">CVV</label>
+                  <input
+                    id="cardCvv"
+                    type="password"
+                    inputmode="numeric"
+                    maxlength="4"
+                    placeholder="•••"
+                    autocomplete="off">
+                </div>
+
+              </div>
+
+            </div>
+
+
+            <!-- TRANSFER -->
+
+            <div class="payment-panel" id="payment-transfer">
+
+              <div class="demo-notice">
+                <strong>Transferencia bancaria</strong><br><br>
+                Al finalizar la solicitud aparecerán las instrucciones
+                para completar la transferencia. En una integración real,
+                estos datos procederían de tu sistema bancario.
+              </div>
+
+            </div>
+
+
+            <!-- FINANCE -->
+
+            <div class="payment-panel" id="payment-finance">
+
+              <div class="form-grid">
+
+                <div class="field">
+                  <label for="financeMonths">Plazo</label>
+                  <select id="financeMonths">
+                    <option value="36">36 meses</option>
+                    <option value="48">48 meses</option>
+                    <option value="60">60 meses</option>
+                    <option value="72">72 meses</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="financeDown">Entrada</label>
+                  <input
+                    id="financeDown"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    value="0"
+                    placeholder="0">
+                </div>
+
+              </div>
+
+              <div class="demo-notice" id="financeResult">
+                Calculando cuota...
+              </div>
+
+            </div>
+
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+
+              <button
+                class="btn btn-dark"
+                type="button"
+                data-action="backCatalog">
+                ← Volver
+              </button>
+
+              <button class="btn" type="submit">
+                Confirmar solicitud →
+              </button>
+
+            </div>
+
+            <div class="demo-notice">
+              <strong>Modo demostración:</strong>
+              esta página no procesa pagos reales ni almacena datos de tarjeta.
+              Para pagos reales debes conectar una pasarela como Stripe,
+              Adyen o PayPal mediante un backend seguro.
+            </div>
+
+          </form>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <aside class="checkout-card">
+
+          <h3>Resumen</h3>
+
+          <div id="checkoutCar"></div>
+
+          <div class="summary-row">
+            <span>Vehículo</span>
+            <strong id="summaryVehicle">—</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>Transporte</span>
+            <strong id="summaryTransport">—</strong>
+          </div>
+
+          <div class="summary-row">
+            <span>IVA (21%)</span>
+            <strong id="summaryTax">—</strong>
+          </div>
+
+          <div class="summary-row total">
+            <span>Total</span>
+            <strong id="summaryTotal">—</strong>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       CONFIRMATION
+  ========================== -->
+
+  <section class="confirmation" id="confirmation">
+
+    <div class="confirmation-icon">✓</div>
+
+    <div class="eyebrow" style="justify-content:center;">
+      Solicitud recibida
+    </div>
+
+    <h2>
+      Gracias por confiar<br>
+      en <span>VÉRTEX.</span>
+    </h2>
+
+    <p>
+      Tu solicitud ha sido registrada correctamente en esta demostración.
+      Un especialista podrá continuar el proceso de compra.
+    </p>
+
+    <div class="confirmation-box">
+
+      <div class="confirmation-row">
+        <span>Número de solicitud</span>
+        <strong id="confirmationOrder">—</strong>
+      </div>
+
+      <div class="confirmation-row">
+        <span>Vehículo</span>
+        <strong id="confirmationVehicle">—</strong>
+      </div>
+
+      <div class="confirmation-row">
+        <span>Método de pago</span>
+        <strong id="confirmationPayment">—</strong>
+      </div>
+
+      <div class="confirmation-row">
+        <span>Total</span>
+        <strong id="confirmationTotal">—</strong>
+      </div>
+
+      <div class="confirmation-row">
+        <span>Estado</span>
+        <strong style="color:var(--success);">Solicitud registrada</strong>
+      </div>
+
+    </div>
+
+    <div class="confirmation-actions">
+
+      <button
+        class="btn btn-dark"
+        type="button"
+        data-action="downloadSummary">
+        Descargar resumen
+      </button>
+
+      <button
+        class="btn"
+        type="button"
+        data-action="home">
+        Volver al inicio
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       SEARCH MODAL
+  ========================== -->
+
+  <div class="modal" id="searchModal">
+
+    <div class="modal-box small">
+
+      <button class="modal-close" type="button" data-close="searchModal">
+        ×
+      </button>
+
+      <div class="search-box">
+
+        <div class="eyebrow">Buscar</div>
+
+        <input
+          class="search-input"
+          id="searchInput"
+          type="search"
+          placeholder="Buscar vehículo..."
+          autocomplete="off">
+
+        <div id="searchResults" style="margin-top:25px;"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       DETAILS MODAL
+  ========================== -->
+
+  <div class="modal" id="detailsModal">
+
+    <div class="modal-box">
+
+      <button class="modal-close" type="button" data-close="detailsModal">
+        ×
+      </button>
+
+      <div id="detailsContent"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       FAVORITES MODAL
+  ========================== -->
+
+  <div class="modal" id="favoritesModal">
+
+    <div class="modal-box small">
+
+      <button class="modal-close" type="button" data-close="favoritesModal">
+        ×
+      </button>
+
+      <div class="modal-padding">
+
+        <div class="eyebrow">Tu selección</div>
+
+        <h2 class="modal-title">Favoritos</h2>
+
+        <p class="modal-subtitle">
+          Tus vehículos guardados se almacenan en este navegador.
+        </p>
+
+        <div class="favorites-list" id="favoritesList"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       ACCOUNT MODAL
+  ========================== -->
+
+  <div class="modal" id="accountModal">
+
+    <div class="modal-box small">
+
+      <button class="modal-close" type="button" data-close="accountModal">
+        ×
+      </button>
+
+      <div class="modal-padding">
+
+        <div class="eyebrow">VÉRTEX</div>
+
+        <h2 class="modal-title">Área de cliente</h2>
+
+        <p class="modal-subtitle">
+          Gestiona tus preferencias y consulta el estado de tu última
+          solicitud desde este dispositivo.
+        </p>
+
+        <div id="accountContent"></div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       INFO MODAL
+  ========================== -->
+
+  <div class="modal" id="infoModal">
+
+    <div class="modal-box small">
+
+      <button class="modal-close" type="button" data-close="infoModal">
+        ×
+      </button>
+
+      <div class="modal-padding">
+
+        <div class="eyebrow">VÉRTEX Luxury Motors</div>
+
+        <h2 class="modal-title">La experiencia VÉRTEX</h2>
+
+        <p class="modal-subtitle">
+          Más que encontrar un vehículo.
+        </p>
+
+        <p style="color:var(--muted); font-size:13px; line-height:1.9;">
+          Seleccionamos vehículos extraordinarios y acompañamos al cliente
+          durante todo el proceso: búsqueda, asesoramiento, financiación,
+          documentación y entrega.
+        </p>
+
+        <div style="margin-top:25px;">
+          <button
+            class="btn"
+            type="button"
+            data-action="scrollFromModal"
+            data-target="contacto">
+            Contactar con VÉRTEX →
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       LEGAL MODAL
+  ========================== -->
+
+  <div class="modal" id="legalModal">
+
+    <div class="modal-box">
+
+      <button class="modal-close" type="button" data-close="legalModal">
+        ×
+      </button>
+
+      <div class="modal-padding">
+
+        <div class="eyebrow">Información legal</div>
+
+        <h2 class="modal-title" id="legalTitle">Información</h2>
+
+        <div
+          id="legalContent"
+          style="color:var(--muted);font-size:13px;line-height:1.9;">
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+
+  <footer>
+
+    <div class="footer-inner">
+
+      <div class="footer-top">
+
+        <div class="footer-brand">
+
+          <button
+            class="logo"
+            type="button"
+            data-action="home">
+            <span class="logo-main">VÉRTEX</span>
+            <span class="logo-sub">LUXURY MOTORS</span>
+          </button>
+
+          <p>
+            Una selección de vehículos extraordinarios para quienes
+            entienden el automóvil como una experiencia.
+          </p>
+
+        </div>
+
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <button type="button" data-action="scroll" data-target="inicio">Inicio</button>
+          <button type="button" data-action="scroll" data-target="vehiculos">Vehículos</button>
+          <button type="button" data-action="scroll" data-target="marcas">Marcas</button>
+          <button type="button" data-action="scroll" data-target="nosotros">Nosotros</button>
+        </div>
+
+        <div class="footer-col">
+          <h4>Ayuda</h4>
+          <button type="button" data-action="scroll" data-target="contacto">Contacto</button>
+          <button type="button" data-action="legal" data-legal="terms">Términos y condiciones</button>
+          <button type="button" data-action="legal" data-legal="privacy">Privacidad</button>
+          <button type="button" data-action="favorites">Favoritos</button>
+        </div>
+
+        <div class="footer-col">
+          <h4>VÉRTEX</h4>
+          <button type="button" data-action="account">Área de cliente</button>
+          <button type="button" data-action="aboutVideo">Nuestra filosofía</button>
+          <button type="button" data-action="scroll" data-target="contacto">Solicitar información</button>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear"></span> VÉRTEX Luxury Motors.</span>
+        <span>Diseño y experiencia premium.</span>
+      </div>
+
+    </div>
+
+  </footer>
+
+
+  <!-- TOASTS -->
+
+  <div class="toast-container" id="toastContainer"></div>
+
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================== -->
+
+  <script>
+    "use strict";
+
+    /* =========================================
+       DATOS
+    ========================================= */
+
+    const cars = [
+      {
+        id: "huracan",
+        brand: "Lamborghini",
+        model: "Huracán EVO",
+        category: "Superdeportivo",
+        year: 2025,
+        price: 274000,
+        power: "640 CV",
+        engine: "V10",
+        transmission: "Automático",
+        km: "1.850 km",
+        color: "Negro",
+        image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1400&q=85",
+        description: "Un superdeportivo diseñado para ofrecer una experiencia de conducción intensa, precisa y extraordinariamente emocional."
+      },
+      {
+        id: "porsche",
+        brand: "Porsche",
+        model: "911 Turbo S",
+        category: "Deportivo",
+        year: 2025,
+        price: 229000,
+        power: "650 CV",
+        engine: "Bóxer 6",
+        transmission: "PDK",
+        km: "3.200 km",
+        color: "Plata",
+        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=85",
+        description: "Equilibrio entre prestaciones, tecnología y uso diario. Un deportivo de referencia para quienes buscan rendimiento sin renunciar al confort."
+      },
+      {
+        id: "ferrari",
+        brand: "Ferrari",
+        model: "Roma",
+        category: "Gran Turismo",
+        year: 2024,
+        price: 265000,
+        power: "620 CV",
+        engine: "V8",
+        transmission: "DCT",
+        km: "5.100 km",
+        color: "Rojo",
+        image: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1400&q=85",
+        description: "Elegancia italiana y prestaciones deportivas reunidas en un gran turismo pensado para disfrutar cada kilómetro."
+      },
+      {
+        id: "mclaren",
+        brand: "McLaren",
+        model: "720S",
+        category: "Superdeportivo",
+        year: 2024,
+        price: 318000,
+        power: "720 CV",
+        engine: "V8",
+        transmission: "DCT",
+        km: "2.100 km",
+        color: "Naranja",
+        image: "https://images.unsplash.com/photo-1553440569-bcc63803a83d?auto=format&fit=crop&w=1400&q=85",
+        description: "Aerodinámica avanzada, construcción ligera y una respuesta espectacular para una experiencia puramente deportiva."
+      },
+      {
+        id: "aston",
+        brand: "Aston Martin",
+        model: "DB12",
+        category: "Luxury",
+        year: 2025,
+        price: 249000,
+        power: "680 CV",
+        engine: "V8",
+        transmission: "Automático",
+        km: "1.200 km",
+        color: "Verde",
+        image: "https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1400&q=85",
+        description: "Gran turismo británico donde el lujo, el confort y las prestaciones se encuentran en perfecto equilibrio."
+      },
+      {
+        id: "amg",
+        brand: "Mercedes-AMG",
+        model: "GT 63",
+        category: "Gran Turismo",
+        year: 2025,
+        price: 189000,
+        power: "585 CV",
+        engine: "V8",
+        transmission: "MCT",
+        km: "2.700 km",
+        color: "Gris",
+        image: "https://images.unsplash.com/photo-1504215680853-026ed2a45def?auto=format&fit=crop&w=1400&q=85",
+        description: "Una combinación de músculo, tecnología y sofisticación para disfrutar tanto de viajes largos como de conducción deportiva."
+      },
+      {
+        id: "vertexgt",
+        brand: "VÉRTEX",
+        model: "GT",
+        category: "Gran Turismo",
+        year: 2025,
+        price: 189000,
+        power: "620 CV",
+        engine: "V8",
+        transmission: "Automático",
+        km: "0 km",
+        color: "Negro",
+        image: "https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1400&q=85",
+        description: "Una interpretación exclusiva de VÉRTEX del gran turismo moderno, combinando presencia, rendimiento y confort."
+      },
+      {
+        id: "vertexroyale",
+        brand: "VÉRTEX",
+        model: "Royale",
+        category: "Luxury",
+        year: 2025,
+        price: 325000,
+        power: "585 CV",
+        engine: "V8",
+        transmission: "Automático",
+        km: "0 km",
+        color: "Azul oscuro",
+        image: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1400&q=85",
+        description: "Máxima expresión de lujo VÉRTEX. Un vehículo pensado para quienes quieren exclusividad, confort y presencia."
+      }
+    ];
+
+
+    /* =========================================
+       ESTADO
+    ========================================= */
+
+    const state = {
+      filter: "Todos",
+      search: "",
+      selectedCar: null,
+      payment: "card",
+      lastOrder: null
+    };
+
+    const STORAGE_FAVORITES = "vertex_favorites";
+    const STORAGE_ORDER = "vertex_last_order";
+
+
+    /* =========================================
+       UTILIDADES
+    ========================================= */
+
+    const $ = selector => document.querySelector(selector);
+    const $$ = selector => [...document.querySelectorAll(selector)];
+
+    function formatEUR(value) {
+      return new Intl.NumberFormat("es-ES", {
+        style: "currency",
+        currency: "EUR",
+        maximumFractionDigits: 0
+      }).format(value);
+    }
+
+    function getFavorites() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_FAVORITES)) || [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveFavorites(list) {
+      localStorage.setItem(STORAGE_FAVORITES, JSON.stringify(list));
+    }
+
+    function getCar(id) {
+      return cars.find(car => car.id === id);
+    }
+
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+
+      if (!element) return;
+
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      $("#mainNav")?.classList.remove("open");
+    }
+
+    function showToast(message, type = "default") {
+      const container = $("#toastContainer");
+
+      const toast = document.createElement("div");
+      toast.className = `toast ${type}`;
+      toast.textContent = message;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateX(20px)";
+
+        setTimeout(() => toast.remove(), 250);
+      }, 3200);
+    }
+
+
+    /* =========================================
+       MODALES
+    ========================================= */
+
+    function openModal(id) {
+      const modal = document.getElementById(id);
+
+      if (!modal) return;
+
+      modal.classList.add("open");
+      document.body.classList.add("modal-open");
+
+      const autofocus = modal.querySelector("[autofocus]");
+
+      if (autofocus) {
+        setTimeout(() => autofocus.focus(), 100);
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+
+      if (!modal) return;
+
+      modal.classList.remove("open");
+
+      if (!document.querySelector(".modal.open")) {
+        document.body.classList.remove("modal-open");
+      }
+    }
+
+    function closeAllModals() {
+      $$(".modal.open").forEach(modal => {
+        modal.classList.remove("open");
+      });
+
+      document.body.classList.remove("modal-open");
+    }
+
+
+    /* =========================================
+       FILTROS
+    ========================================= */
+
+    function getFilters() {
+      return [
+        "Todos",
+        ...new Set(cars.map(car => car.brand)),
+        ...new Set(cars.map(car => car.category))
+      ];
+    }
+
+    function renderFilters() {
+      const container = $("#filters");
+
+      container.innerHTML = "";
+
+      getFilters().forEach(filter => {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className =
+          `filter-btn ${state.filter === filter ? "active" : ""}`;
+
+        button.textContent = filter;
+
+        button.addEventListener("click", () => {
+          state.filter = filter;
+          renderFilters();
+          renderCars();
+        });
+
+        container.appendChild(button);
+      });
+    }
+
+
+    /* =========================================
+       VEHÍCULOS
+    ========================================= */
+
+    function getVisibleCars() {
+      return cars.filter(car => {
+
+        const matchesFilter =
+          state.filter === "Todos" ||
+          car.brand === state.filter ||
+          car.category === state.filter;
+
+        const query = state.search.trim().toLowerCase();
+
+        const matchesSearch =
+          !query ||
+          [
+            car.brand,
+            car.model,
+            car.category,
+            car.year,
+            car.color,
+            car.engine
+          ]
+          .join(" ")
+          .toLowerCase()
+          .includes(query);
+
+        return matchesFilter && matchesSearch;
+      });
+    }
+
+    function renderCars() {
+      const grid = $("#carsGrid");
+      const visibleCars = getVisibleCars();
+      const favorites = getFavorites();
+
+      grid.innerHTML = "";
+
+      if (!visibleCars.length) {
+
+        grid.innerHTML = `
+          <div class="empty-state">
+            <h3>No encontramos vehículos</h3>
+            <p>Prueba con otra búsqueda o elimina los filtros.</p>
+            <button
+              class="btn"
+              type="button"
+              style="margin-top:20px;"
+              data-action="clearFilters">
+              Limpiar filtros
+            </button>
+          </div>
+        `;
+
+        return;
+      }
+
+      visibleCars.forEach(car => {
+
+        const card = document.createElement("article");
+        card.className = "car-card";
+
+        const isFavorite = favorites.includes(car.id);
+
+        card.innerHTML = `
+          <div class="car-image">
+
+            <img
+              src="${car.image}"
+              alt="${car.brand} ${car.model}"
+              loading="lazy"
+              onerror="this.src='https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1400&q=80'">
+
+            <div class="car-overlay"></div>
+
+            <span class="car-badge">
+              ${car.year} · ${car.category}
+            </span>
+
+            <button
+              class="favorite-btn ${isFavorite ? "active" : ""}"
+              type="button"
+              data-action="favorite"
+              data-id="${car.id}"
+              aria-label="Añadir ${car.model} a favoritos">
+
+              <svg viewBox="0 0 24 24">
+                <path d="M20.8 8.8c0 5.5-8.8 10.2-8.8 10.2S3.2 14.3 3.2 8.8A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.8 2.6Z"></path>
+              </svg>
+
+            </button>
+
+          </div>
+
+          <div class="car-content">
+
+            <div class="car-brand">${car.brand}</div>
+
+            <h3 class="car-name">${car.model}</h3>
+
+            <p class="car-specs">
+              ${car.engine} · ${car.power} · ${car.transmission}
+            </p>
+
+            <div class="car-bottom">
+
+              <div>
+                <span class="car-price-label">Desde</span>
+                <strong class="car-price">${formatEUR(car.price)}</strong>
+              </div>
+
+              <div class="car-actions">
+
+                <button
+                  class="small-btn"
+                  type="button"
+                  data-action="details"
+                  data-id="${car.id}">
+                  Detalles
+                </button>
+
+                <button
+                  class="small-btn buy"
+                  type="button"
+                  data-action="buy"
+                  data-id="${car.id}">
+                  Comprar
+                </button>
+
+              </div>
+
+            </div>
+
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+    }
+
+
+    /* =========================================
+       MARCAS
+    ========================================= */
+
+    function renderBrands() {
+      const container = $("#brandsGrid");
+
+      const brands = [...new Set(cars.map(car => car.brand))];
+
+      container.innerHTML = "";
+
+      brands.forEach(brand => {
+
+        const button = document.createElement("button");
+
+        button.className = "brand-btn";
+        button.type = "button";
+        button.textContent = brand;
+
+        button.addEventListener("click", () => {
+
+          state.filter = brand;
+          state.search = "";
+
+          renderFilters();
+          renderCars();
+
+          scrollToSection("vehiculos");
+
+          showToast(`Mostrando vehículos ${brand}`);
+        });
+
+        container.appendChild(button);
+      });
+    }
+
+
+    /* =========================================
+       FAVORITOS
+    ========================================= */
+
+    function toggleFavorite(id) {
+
+      const favorites = getFavorites();
+      const index = favorites.indexOf(id);
+
+      if (index >= 0) {
+        favorites.splice(index, 1);
+        showToast("Vehículo eliminado de favoritos");
+      } else {
+        favorites.push(id);
+        showToast("Vehículo añadido a favoritos", "success");
+      }
+
+      saveFavorites(favorites);
+
+      updateFavoriteBadge();
+      renderCars();
+    }
+
+    function updateFavoriteBadge() {
+      const count = getFavorites().length;
+      const badge = $("#favoriteBadge");
+
+      badge.textContent = count;
+      badge.style.display = count ? "grid" : "none";
+    }
+
+    function renderFavorites() {
+
+      const container = $("#favoritesList");
+      const favoriteIds = getFavorites();
+
+      if (!favoriteIds.length) {
+
+        container.innerHTML = `
+          <div class="empty-state" style="padding:45px 20px;">
+            <h3>Aún no tienes favoritos</h3>
+            <p>Guarda los vehículos que más te interesen.</p>
+          </div>
+        `;
+
+        return;
+      }
+
+      container.innerHTML = "";
+
+      favoriteIds.forEach(id => {
+
+        const car = getCar(id);
+
+        if (!car) return;
+
+        const item = document.createElement("div");
+
+        item.className = "favorite-item";
+
+        item.innerHTML = `
+          <img src="${car.image}" alt="${car.model}">
+
+          <div>
+            <h4>${car.brand} ${car.model}</h4>
+            <span>${formatEUR(car.price)}</span>
+          </div>
+
+          <button
+            class="small-btn buy"
+            type="button"
+            data-action="favoriteBuy"
+            data-id="${car.id}">
+            Comprar
+          </button>
+        `;
+
+        container.appendChild(item);
+      });
+    }
+
+    function openFavorites() {
+      renderFavorites();
+      openModal("favoritesModal");
+    }
+
+
+    /* =========================================
+       DETALLES
+    ========================================= */
+
+    function openDetails(id) {
+
+      const car = getCar(id);
+
+      if (!car) return;
+
+      $("#detailsContent").innerHTML = `
+
+        <div class="detail-grid">
+
+          <div class="detail-image">
+            <img
+              src="${car.image}"
+              alt="${car.brand} ${car.model}">
+          </div>
+
+          <div class="detail-content">
+
+            <div class="detail-brand">${car.brand}</div>
+
+            <h2 class="detail-name">${car.model}</h2>
+
+            <p class="detail-description">
+              ${car.description}
+            </p>
+
+            <div class="detail-spec-list">
+
+              <div class="detail-spec">
+                <small>Año</small>
+                <strong>${car.year}</strong>
+              </div>
+
+              <div class="detail-spec">
+                <small>Potencia</small>
+                <strong>${car.power}</strong>
+              </div>
+
+              <div class="detail-spec">
+                <small>Motor</small>
+                <strong>${car.engine}</strong>
+              </div>
+
+              <div class="detail-spec">
+                <small>Transmisión</small>
+                <strong>${car.transmission}</strong>
+              </div>
+
+              <div class="detail-spec">
+                <small>Kilómetros</small>
+                <strong>${car.km}</strong>
+              </div>
+
+              <div class="detail-spec">
+                <small>Color</small>
+                <strong>${car.color}</strong>
+              </div>
+
+            </div>
+
+            <div class="detail-price">
+              ${formatEUR(car.price)}
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+
+              <button
+                class="btn"
+                type="button"
+                data-action="buyFromDetails"
+                data-id="${car.id}">
+                Comprar ahora →
+              </button>
+
+              <button
+                class="btn btn-dark"
+                type="button"
+                data-action="favorite"
+                data-id="${car.id}">
+                ♡ Favoritos
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+      `;
+
+      openModal("detailsModal");
+    }
+
+
+    /* =========================================
+       CHECKOUT
+    ========================================= */
+
+    function selectCar(id) {
+
+      const car = getCar(id);
+
+      if (!car) return;
+
+      state.selectedCar = car;
+
+      closeAllModals();
+
+      $("#mainContent").style.display = "none";
+      $("#checkout").classList.add("active");
+      $("#confirmation").classList.remove("active");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      renderCheckout();
+
+      $("#buyerName").focus();
+    }
+
+    function renderCheckout() {
+
+      const car = state.selectedCar;
+
+      if (!car) return;
+
+      $("#checkoutCar").innerHTML = `
+        <div class="checkout-car">
+          <img src="${car.image}" alt="${car.model}">
+          <div>
+            <h4>${car.brand} ${car.model}</h4>
+            <span>${car.year} · ${car.category}</span>
+          </div>
+        </div>
+      `;
+
+      $("#summaryVehicle").textContent = formatEUR(car.price);
+
+      const transport = 2500;
+      const taxable = car.price + transport;
+      const tax = taxable * .21;
+      const total = taxable + tax;
+
+      $("#summaryTransport").textContent = formatEUR(transport);
+      $("#summaryTax").textContent = formatEUR(tax);
+      $("#summaryTotal").textContent = formatEUR(total);
+
+      updateFinance();
+
+      $("#checkoutForm").reset();
+
+      switchPayment("card");
+    }
+
+
+    function switchPayment(method) {
+
+      state.payment = method;
+
+      $$(".payment-method").forEach(button => {
+        button.classList.toggle(
+          "active",
+          button.dataset.payment === method
+        );
+      });
+
+      $$(".payment-panel").forEach(panel => {
+        panel.classList.remove("active");
+      });
+
+      const selectedPanel = $(`#payment-${method}`);
+
+      if (selectedPanel) {
+        selectedPanel.classList.add("active");
+      }
+
+      updateFinance();
+    }
+
+
+    function calculateTotal() {
+
+      if (!state.selectedCar) return 0;
+
+      const transport = 2500;
+      const taxable = state.selectedCar.price + transport;
+      const tax = taxable * .21;
+
+      return taxable + tax;
+    }
+
+
+    function updateFinance() {
+
+      if (!state.selectedCar) return;
+
+      const months = Number($("#financeMonths")?.value || 60);
+      const down = Number($("#financeDown")?.value || 0);
+
+      const total = calculateTotal();
+      const financed = Math.max(total - down, 0);
+
+      /*
+       * Simulación orientativa de cuota.
+       * No es una oferta financiera real.
+       */
+      const annualRate = .065;
+      const monthlyRate = annualRate / 12;
+
+      let monthly;
+
+      if (!financed) {
+        monthly = 0;
+      } else {
+        monthly =
+          financed *
+          monthlyRate *
+          Math.pow(1 + monthlyRate, months) /
+          (Math.pow(1 + monthlyRate, months) - 1);
+      }
+
+      $("#financeResult").innerHTML = `
+        <strong>Cuota orientativa</strong><br>
+        ${formatEUR(monthly)} / mes · ${months} meses<br>
+        Entrada: ${formatEUR(down)}<br>
+        <small>
+          Simulación informativa, no constituye una oferta financiera.
+        </small>
+      `;
+    }
+
+
+    function backToCatalog() {
+
+      $("#checkout").classList.remove("active");
+      $("#confirmation").classList.remove("active");
+      $("#mainContent").style.display = "";
+
+      window.scrollTo({
+        top: document.getElementById("vehiculos").offsetTop - 70,
+        behavior: "smooth"
+      });
+    }
+
+
+    /* =========================================
+       VALIDACIÓN DE PAGO
+    ========================================= */
+
+    function validateCheckout() {
+
+      const form = $("#checkoutForm");
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return false;
+      }
+
+      if (state.payment === "card") {
+
+        const number =
+          $("#cardNumber").value.replace(/\s/g, "");
+
+        const expiry =
+          $("#cardExpiry").value.trim();
+
+        const cvv =
+          $("#cardCvv").value.trim();
+
+        if (!/^\d{16}$/.test(number)) {
+          showToast("Introduce un número de tarjeta válido de 16 dígitos.", "error");
+          $("#cardNumber").focus();
+          return false;
+        }
+
+        if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(expiry)) {
+          showToast("La caducidad debe tener el formato MM/AA.", "error");
+          $("#cardExpiry").focus();
+          return false;
+        }
+
+        if (!/^\d{3,4}$/.test(cvv)) {
+          showToast("Introduce un CVV válido.", "error");
+          $("#cardCvv").focus();
+          return false;
+        }
+      }
+
+      if (state.payment === "finance") {
+
+        const down = Number($("#financeDown").value || 0);
+
+        if (down < 0 || down >= calculateTotal()) {
+          showToast("La entrada introducida no es válida.", "error");
+          $("#financeDown").focus();
+          return false;
+        }
+      }
+
+      return true;
+    }
+
+
+    /* =========================================
+       PROCESAR PEDIDO
+    ========================================= */
+
+    function processOrder(event) {
+
+      event.preventDefault();
+
+      if (!state.selectedCar) {
+        showToast("Selecciona primero un vehículo.", "error");
+        return;
+      }
+
+      if (!validateCheckout()) return;
+
+      const car = state.selectedCar;
+
+      const order = {
+        id:
+          "VX-" +
+          Date.now()
+            .toString(36)
+            .toUpperCase(),
+
+        vehicle: `${car.brand} ${car.model}`,
+        vehicleId: car.id,
+        total: calculateTotal(),
+        payment: state.payment,
+        customer: {
+          name: $("#buyerName").value.trim(),
+          email: $("#buyerEmail").value.trim(),
+          phone: $("#buyerPhone").value.trim(),
+          city: $("#buyerCity").value.trim()
+        },
+
+        date: new Date().toISOString()
+      };
+
+      state.lastOrder = order;
+
+      try {
+        localStorage.setItem(
+          STORAGE_ORDER,
+          JSON.stringify(order)
+        );
+      } catch {}
+
+      showConfirmation(order);
+    }
+
+
+    function showConfirmation(order) {
+
+      $("#checkout").classList.remove("active");
+      $("#mainContent").style.display = "none";
+      $("#confirmation").classList.add("active");
+
+      $("#confirmationOrder").textContent = order.id;
+      $("#confirmationVehicle").textContent = order.vehicle;
+      $("#confirmationTotal").textContent = formatEUR(order.total);
+
+      const paymentNames = {
+        card: "Tarjeta",
+        transfer: "Transferencia bancaria",
+        finance: "Financiación"
+      };
+
+      $("#confirmationPayment").textContent =
+        paymentNames[order.payment];
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+    }
+
+
+    /* =========================================
+       DESCARGAR RESUMEN
+    ========================================= */
+
+    function downloadSummary() {
+
+      const order = state.lastOrder;
+
+      if (!order) {
+        showToast("No hay ninguna solicitud disponible.", "error");
+        return;
+      }
+
+      const text = `
+VÉRTEX LUXURY MOTORS
+====================
+
+RESUMEN DE SOLICITUD
+
+Número: ${order.id}
+
+Vehículo:
+${order.vehicle}
+
+Método de pago:
+${order.payment}
+
+Total:
+${formatEUR(order.total)}
+
+Cliente:
+${order.customer.name}
+
+Email:
+${order.customer.email}
+
+Teléfono:
+${order.customer.phone}
+
+Ciudad:
+${order.customer.city}
+
+Fecha:
+${new Date(order.date).toLocaleString("es-ES")}
+
+--------------------------------
+
+Esta solicitud ha sido generada
+desde la demo frontend de VÉRTEX.
+
+No constituye un comprobante de pago.
+      `.trim();
+
+      const blob = new Blob(
+        [text],
+        { type: "text/plain;charset=utf-8" }
+      );
+
+      const url = URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = `${order.id}-vertex.txt`;
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      URL.revokeObjectURL(url);
+
+      showToast("Resumen descargado.", "success");
+    }
+
+
+    /* =========================================
+       BÚSQUEDA
+    ========================================= */
+
+    function openSearch() {
+
+      openModal("searchModal");
+
+      $("#searchInput").value = state.search;
+
+      renderSearchResults();
+
+      setTimeout(() => {
+        $("#searchInput").focus();
+      }, 100);
+    }
+
+
+    function renderSearchResults() {
+
+      const query = $("#searchInput").value.trim().toLowerCase();
+      const container = $("#searchResults");
+
+      if (!query) {
+
+        container.innerHTML = `
+          <p style="color:var(--muted);font-size:12px;">
+            Escribe una marca, modelo, categoría o año.
+          </p>
+        `;
+
+        return;
+      }
+
+      const results = cars.filter(car =>
+        [
+          car.brand,
+          car.model,
+          car.category,
+          car.year
+        ]
+        .join(" ")
+        .toLowerCase()
+        .includes(query)
+      );
+
+      if (!results.length) {
+
+        container.innerHTML = `
+          <p style="color:var(--muted);font-size:12px;">
+            No encontramos vehículos para "${query}".
+          </p>
+        `;
+
+        return;
+      }
+
+      container.innerHTML = results.map(car => `
+        <button
+          type="button"
+          data-action="searchResult"
+          data-id="${car.id}"
+          style="
+            width:100%;
+            display:flex;
+            align-items:center;
+            gap:15px;
+            padding:10px;
+            margin-bottom:7px;
+            border:1px solid rgba(255,255,255,.07);
+            background:rgba(255,255,255,.025);
+            color:white;
+            text-align:left;
+          ">
+
+          <img
+            src="${car.image}"
+            alt=""
+            style="width:80px;height:55px;object-fit:cover;">
+
+          <span>
+            <strong style="display:block;font-family:Georgia,serif;font-size:17px;font-weight:400;">
+              ${car.brand} ${car.model}
+            </strong>
+
+            <small style="color:var(--gold);">
+              ${formatEUR(car.price)}
+            </small>
+          </span>
+
+        </button>
+      `).join("");
+    }
+
+
+    /* =========================================
+       CONTACTO
+    ========================================= */
+
+    function processContact(event) {
+
+      event.preventDefault();
+
+      const form = event.currentTarget;
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const name =
+        $("#contactName").value.trim();
+
+      form.reset();
+
+      showToast(
+        `Gracias, ${name}. Hemos registrado tu consulta.`,
+        "success"
+      );
+    }
+
+
+    /* =========================================
+       CUENTA
+    ========================================= */
+
+    function renderAccount() {
+
+      const content = $("#accountContent");
+
+      let order = null;
+
+      try {
+        order =
+          JSON.parse(localStorage.getItem(STORAGE_ORDER));
+      } catch {}
+
+      if (!order) {
+
+        content.innerHTML = `
+          <div class="demo-notice">
+            <strong>Aún no tienes solicitudes.</strong><br><br>
+            Cuando realices una solicitud de compra desde esta web,
+            aparecerá aquí en este navegador.
+          </div>
+
+          <button
+            class="btn"
+            type="button"
+            data-action="scrollFromModal"
+            data-target="vehiculos"
+            style="margin-top:20px;">
+            Explorar vehículos →
+          </button>
+        `;
+
+        return;
+      }
+
+      content.innerHTML = `
+
+        <div class="confirmation-box">
+
+          <div class="confirmation-row">
+            <span>Última solicitud</span>
+            <strong>${order.id}</strong>
+          </div>
+
+          <div class="confirmation-row">
+            <span>Vehículo</span>
+            <strong>${order.vehicle}</strong>
+          </div>
+
+          <div class="confirmation-row">
+            <span>Total</span>
+            <strong>${formatEUR(order.total)}</strong>
+          </div>
+
+          <div class="confirmation-row">
+            <span>Estado</span>
+            <strong style="color:var(--success);">
+              Registrada
+            </strong>
+          </div>
+
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
+
+          <button
+            class="btn"
+            type="button"
+            data-action="downloadSummary">
+            Descargar resumen
+          </button>
+
+          <button
+            class="btn btn-dark"
+            type="button"
+            data-action="clearOrder">
+            Limpiar historial
+          </button>
+
+        </div>
+      `;
+    }
+
+
+    /* =========================================
+       LEGALES
+    ========================================= */
+
+    function openLegal(type) {
+
+      const title = $("#legalTitle");
+      const content = $("#legalContent");
+
+      if (type === "terms") {
+
+        title.textContent = "Términos y condiciones";
+
+        content.innerHTML = `
+          <p>
+            Esta página representa una interfaz de demostración para
+            VÉRTEX Luxury Motors.
+          </p>
+
+          <br>
+
+          <p>
+            Los precios mostrados son orientativos y pueden cambiar.
+            La disponibilidad de los vehículos debe confirmarse antes
+            de cualquier operación.
+          </p>
+
+          <br>
+
+          <p>
+            Las solicitudes realizadas desde esta demo no constituyen
+            contratos de compraventa ni generan obligaciones económicas.
+          </p>
+
+          <br>
+
+          <p>
+            Para una versión de producción deberán incorporarse las
+            condiciones legales reales de la empresa, información fiscal,
+            garantías, política de devoluciones y condiciones de venta.
+          </p>
+        `;
+
+      } else {
+
+        title.textContent = "Privacidad";
+
+        content.innerHTML = `
+          <p>
+            Esta demo utiliza almacenamiento local del navegador para
+            guardar favoritos y la última solicitud realizada.
+          </p>
+
+          <br>
+
+          <p>
+            Los datos introducidos en los formularios no se envían a
+            ningún servidor en esta versión.
+          </p>
+
+          <br>
+
+          <p>
+            En una implementación real deberán configurarse una política
+            de privacidad, consentimiento, tratamiento de datos y los
+            mecanismos de seguridad correspondientes.
+          </p>
+        `;
+      }
+
+      openModal("legalModal");
+    }
+
+
+    /* =========================================
+       EVENT DELEGATION
+    ========================================= */
+
+    document.addEventListener("click", event => {
+
+      const element =
+        event.target.closest("[data-action]");
+
+      if (!element) return;
+
+      const action =
+        element.dataset.action;
+
+      const id =
+        element.dataset.id;
+
+      switch (action) {
+
+        case "home":
+
+          closeAllModals();
+
+          $("#checkout").classList.remove("active");
+          $("#confirmation").classList.remove("active");
+          $("#mainContent").style.display = "";
+
+          scrollToSection("inicio");
+
+          break;
+
+
+        case "scroll":
+
+          closeAllModals();
+
+          $("#checkout").classList.remove("active");
+          $("#confirmation").classList.remove("active");
+          $("#mainContent").style.display = "";
+
+          scrollToSection(element.dataset.target);
+
+          break;
+
+
+        case "scrollFromModal":
+
+          closeAllModals();
+
+          $("#checkout").classList.remove("active");
+          $("#confirmation").classList.remove("active");
+          $("#mainContent").style.display = "";
+
+          setTimeout(() => {
+            scrollToSection(element.dataset.target);
+          }, 50);
+
+          break;
+
+
+        case "menu":
+
+          $("#mainNav").classList.toggle("open");
+
+          break;
+
+
+        case "search":
+
+          openSearch();
+
+          break;
+
+
+        case "account":
+
+          renderAccount();
+          openModal("accountModal");
+
+          break;
+
+
+        case "favorites":
+
+          openFavorites();
+
+          break;
+
+
+        case "favorite":
+
+          toggleFavorite(id);
+
+          break;
+
+
+        case "favoriteBuy":
+
+          closeAllModals();
+          selectCar(id);
+
+          break;
+
+
+        case "details":
+
+          openDetails(id);
+
+          break;
+
+
+        case "buy":
+
+        case "buyFromDetails":
+
+          selectCar(id);
+
+          break;
+
+
+        case "backCatalog":
+
+          backToCatalog();
+
+          break;
+
+
+        case "aboutVideo":
+
+          openModal("infoModal");
+
+          break;
+
+
+        case "clearFilters":
+
+          state.filter = "Todos";
+          state.search = "";
+
+          renderFilters();
+          renderCars();
+
+          break;
+
+
+        case "searchResult":
+
+          closeModal("searchModal");
+
+          selectCar(id);
+
+          break;
+
+
+        case "downloadSummary":
+
+          downloadSummary();
+
+          break;
+
+
+        case "legal":
+
+          openLegal(element.dataset.legal);
+
+          break;
+
+
+        case "clearOrder":
+
+          localStorage.removeItem(STORAGE_ORDER);
+          state.lastOrder = null;
+
+          renderAccount();
+
+          showToast("Historial eliminado.");
+
+          break;
+
+      }
+
+    });
+
+
+    /* =========================================
+       CIERRE MODALES
+    ========================================= */
+
+    document.addEventListener("click", event => {
+
+      const closeButton =
+        event.target.closest("[data-close]");
+
+      if (closeButton) {
+        closeModal(closeButton.dataset.close);
+      }
+
+    });
+
+
+    $$(".modal").forEach(modal => {
+
+      modal.addEventListener("click", event => {
+
+        if (event.target === modal) {
+          closeModal(modal.id);
+        }
+
+      });
+
+    });
+
+
+    document.addEventListener("keydown", event => {
+
+      if (event.key === "Escape") {
+        closeAllModals();
+        $("#mainNav")?.classList.remove("open");
+      }
+
+      if (
+        event.key === "/" &&
+        !["INPUT", "TEXTAREA", "SELECT"].includes(
+          document.activeElement.tagName
+        )
+      ) {
+        event.preventDefault();
+        openSearch();
+      }
+
+    });
+
+
+    /* =========================================
+       BÚSQUEDA EN TIEMPO REAL
+    ========================================= */
+
+    $("#searchInput").addEventListener("input", event => {
+
+      state.search = event.target.value;
+
+      renderSearchResults();
+
+    });
+
+
+    /* =========================================
+       MÉTODOS DE PAGO
+    ========================================= */
+
+    $$(".payment-method").forEach(button => {
+
+      button.addEventListener("click", () => {
+        switchPayment(button.dataset.payment);
+      });
+
+    });
+
+
+    /* =========================================
+       FORMULARIO CONTACTO
+    ========================================= */
+
+    $("#contactForm").addEventListener(
+      "submit",
+      processContact
+    );
+
+
+    /* =========================================
+       FORMULARIO CHECKOUT
+    ========================================= */
+
+    $("#checkoutForm").addEventListener(
+      "submit",
+      processOrder
+    );
+
+
+    /* =========================================
+       FORMATEO TARJETA
+    ========================================= */
+
+    $("#cardNumber").addEventListener("input", event => {
+
+      let value =
+        event.target.value
+          .replace(/\D/g, "")
+          .slice(0, 16);
+
+      value =
+        value.match(/.{1,4}/g)?.join(" ") || "";
+
+      event.target.value = value;
+
+    });
+
+
+    $("#cardExpiry").addEventListener("input", event => {
+
+      let value =
+        event.target.value
+          .replace(/\D/g, "")
+          .slice(0, 4);
+
+      if (value.length >= 3) {
+        value =
+          value.slice(0, 2) +
+          "/" +
+          value.slice(2);
+      }
+
+      event.target.value = value;
+
+    });
+
+
+    $("#cardCvv").addEventListener("input", event => {
+
+      event.target.value =
+        event.target.value
+          .replace(/\D/g, "")
+          .slice(0, 4);
+
+    });
+
+
+    /* =========================================
+       FINANCIACIÓN
+    ========================================= */
+
+    $("#financeMonths").addEventListener(
+      "change",
+      updateFinance
+    );
+
+    $("#financeDown").addEventListener(
+      "input",
+      updateFinance
+    );
+
+
+    /* =========================================
+       HEADER SCROLL
+    ========================================= */
+
+    window.addEventListener("scroll", () => {
+
+      $("#header").classList.toggle(
+        "scrolled",
+        window.scrollY > 30
+      );
+
+    });
+
+
+    /* =========================================
+       INICIALIZACIÓN
+    ========================================= */
+
+    function init() {
+
+      $("#currentYear").textContent =
+        new Date().getFullYear();
+
+      renderFilters();
+      renderCars();
+      renderBrands();
+      updateFavoriteBadge();
+
+      try {
+        const saved =
+          JSON.parse(localStorage.getItem(STORAGE_ORDER));
+
+        if (saved) {
+          state.lastOrder = saved;
+        }
+      } catch {}
+
+    }
+
+    init();
+
+  </script>
+
+</body>
+</html>
